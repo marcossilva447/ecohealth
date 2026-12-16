@@ -1,0 +1,10 @@
+{
+  "name": "eco-health",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "description": "ECO & HEALTH - gestão doméstica offline-first",
+  "scripts": {
+    "check": "node --check js/boot.js && node --check js/app.js && node --check js/modules/store.js && node --check js/modules/services.js && node scripts/validate.mjs && node scripts/smoke-test.mjs"
+  }
+}

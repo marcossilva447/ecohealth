@@ -1,4 +1,4 @@
-export const uid=()=>crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
+export const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(16).slice(2)}`;
 export const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 export const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 export const dateBR=s=>s?new Date(`${s}T12:00:00`).toLocaleDateString('pt-BR'):'Sem data';
@@ -10,8 +10,13 @@ export class BudgetService {
 }
 export class PantryService {
  constructor(state){this.s=state;}
- total(name){return this.s.pantry.filter(x=>x.name.toLowerCase()===name.toLowerCase()).reduce((a,x)=>a+Number(x.quantity||0),0);}
- expiring(days=7){const end=new Date();end.setDate(end.getDate()+days);const iso=end.toISOString().slice(0,10);return this.s.pantry.filter(x=>x.expiry&&x.expiry<=iso).sort((a,b)=>a.expiry.localeCompare(b.expiry));}
+  total(name){const key=String(name||'').toLocaleLowerCase('pt-BR');return this.s.pantry.filter(item=>String(item.name||item.product||'').toLocaleLowerCase('pt-BR')===key).reduce((sum,item)=>sum+Number(item.quantity??item.remaining??item.qty??0),0);}
+  expiring(days=7){
+    const start=today().split('-').map(Number);
+    const end=new Date(start[0],start[1]-1,start[2]+Math.max(0,Number(days)||0),12);
+    const limit=`${end.getFullYear()}-${String(end.getMonth()+1).padStart(2,'0')}-${String(end.getDate()).padStart(2,'0')}`;
+    return this.s.pantry.filter(item=>item.expiry&&item.expiry<=limit).sort((a,b)=>String(a.expiry).localeCompare(String(b.expiry)));
+  }
  consume(id,qty){const lot=this.s.pantry.find(x=>x.id===id);if(!lot||qty<=0||qty>Number(lot.quantity))return false;lot.quantity=Number(lot.quantity)-qty;return true;}
 }
 export class PriceService {

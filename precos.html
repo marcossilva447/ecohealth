@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
 <meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="./css/styles.css?v=3.2.0">
 <title>Inteligência de preços | ECO & HEALTH</title>
 </head>
 <body data-page="prices">
@@ -21,17 +21,17 @@
   <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
   <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
   <a class="nav-item " data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
- <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.2 · Offline-first</p></div>
 </aside>
 <main class="main-area">
  <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Inteligência de preços</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
- <div class="content"><section class="page active" id="page-prices">
+ <div class="content"><div id="appError" class="app-error" role="alert" aria-live="assertive" hidden></div><section class="page active" id="page-prices">
   <div class="page-intro"><div><div class="eyebrow">INTELIGÊNCIA DE PREÇOS</div><h2>O menor preço nem sempre é o melhor negócio.</h2><p>Compare custo por unidade, histórico, variação e cobertura da cesta.</p></div><button class="btn btn-primary" id="openPriceForm">＋ Registrar preço</button></div>
   <div class="metric-grid compact" id="priceMetrics"></div><div class="two-col"><article class="panel"><div class="panel-head"><h3>Registrar observação de preço</h3></div><form id="priceForm" class="stack-form"><label>Produto<input id="priceProduct" list="productOptions" required placeholder="Digite o produto"><datalist id="productOptions"></datalist></label><div class="form-grid"><label>Mercado<input id="priceStore" list="storeOptions" required placeholder="Mercado"><datalist id="storeOptions"></datalist></label><label>Preço (R$)<input id="priceAmount" type="number" min="0.01" step="0.01" required></label></div><div class="form-grid"><label>Quantidade da embalagem<input id="pricePackQty" type="number" min="0.001" step="any" placeholder="Ex.: 5"></label><label>Unidade<select id="priceUnit"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="un">unidade</option></select></label></div><div class="form-grid"><label>Data<input id="priceDate" type="date" required></label><label>Foto do preço<input id="pricePhoto" type="file" accept="image/*" capture="environment"></label></div><img id="pricePreview" class="photo-preview" hidden alt="Prévia do comprovante"><button class="btn btn-primary">Salvar observação</button></form></article><article class="panel"><div class="panel-head"><h3>Comparação justa</h3></div><div id="priceComparison"></div></article></div><article class="panel"><div class="panel-head"><h3>Histórico recente</h3><input id="priceSearch" class="search-input small-search" placeholder="Filtrar produto ou mercado"></div><div class="table-wrap" id="priceHistory"></div></article>
  </section></div>
  <footer class="app-footer">ECO & HEALTH <span>•</span> Planejamento doméstico baseado nos seus próprios registros.</footer>
 </main>
 </div>
-<datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/app.js"></script>
+<datalist id="allProducts"></datalist><dialog id="imageDialog" class="image-modal"><button class="close-modal" id="closeImage" type="button" aria-label="Fechar imagem">×</button><img id="largeImage" alt="Comprovante ampliado"><div id="largeImageMeta"></div></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./js/boot.js?v=3.2.0" onerror="(function(){var b=document.getElementById('appError');if(b){b.hidden=false;b.textContent='Falha ao carregar os módulos JavaScript. Confira se a pasta js foi atualizada no GitHub.';}})()"></script>
 </body></html>

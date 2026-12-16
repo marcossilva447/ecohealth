@@ -7,3 +7,23 @@
 
 /* Navegação entre documentos HTML independentes */
 .nav-item{ text-decoration:none; color:inherit; }
+
+/* ECO & HEALTH 3.2: diagnóstico visível e estados de interação */
+.app-error{
+  margin:0 0 18px;
+  padding:14px 16px;
+  border:1px solid #efb1aa;
+  border-left:5px solid #b42318;
+  border-radius:10px;
+  background:#fff1ef;
+  color:#681b15;
+  font-size:14px;
+  line-height:1.45;
+}
+.app-error[hidden]{display:none}
+.app-error strong{display:block;margin-bottom:4px}
+.app-error small{display:block;margin-top:8px;color:#7b3029}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(37,133,87,.35);
+  outline-offset:2px;
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
 <meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="./css/styles.css?v=3.2.0">
 <title>Visão geral | ECO & HEALTH</title>
 </head>
 <body data-page="overview">
@@ -21,12 +21,12 @@
   <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
   <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
   <a class="nav-item " data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
- <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.2 · Offline-first</p></div>
 </aside>
 <main class="main-area">
  <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
- <div class="content"><section class="page active" id="page-overview">
-  <div class="welcome-row"><div><div class="eyebrow">SEU RESUMO DOMÉSTICO</div><h2>Decisões melhores começam <span>em casa.</span></h2><p>Veja o que precisa de atenção e planeje a próxima compra com dados reais.</p></div><button class="btn btn-primary" data-go="shopping">＋ Nova lista</button></div>
+ <div class="content"><div id="appError" class="app-error" role="alert" aria-live="assertive" hidden></div><section class="page active" id="page-overview">
+  <div class="welcome-row"><div><div class="eyebrow">SEU RESUMO DOMÉSTICO</div><h2>Decisões melhores começam <span>em casa.</span></h2><p>Veja o que precisa de atenção e planeje a próxima compra com dados reais.</p></div><a class="btn btn-primary" href="compras.html">＋ Nova lista</a></div>
   <div class="metric-grid" id="overviewMetrics"></div>
   <div class="dashboard-grid"><article class="panel span-7"><div class="panel-head"><div><div class="eyebrow">AÇÃO RECOMENDADA</div><h3>O que merece sua atenção</h3></div><span class="live-dot">ATUALIZADO</span></div><div id="smartInsights" class="insight-list"></div></article>
   <article class="panel span-5"><div class="panel-head"><div><div class="eyebrow">CONTROLE FINANCEIRO</div><h3>Orçamento do mês</h3></div><button class="text-btn" data-go="budget">Detalhes →</button></div><div id="budgetOverview"></div></article>
@@ -37,5 +37,5 @@
 </main>
 </div>
 <datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="./js/boot.js?v=3.2.0" onerror="(function(){var b=document.getElementById('appError');if(b){b.hidden=false;b.textContent='Falha ao carregar os módulos JavaScript. Confira se a pasta js foi atualizada no GitHub.';}})()"></script>
 </body></html>

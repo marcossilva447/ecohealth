@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
 <meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="./css/styles.css?v=3.2.0">
 <title>Central de recursos | ECO & HEALTH</title>
 </head>
 <body data-page="library">
@@ -21,16 +21,16 @@
   <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
   <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
   <a class="nav-item active" data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
- <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.2 · Offline-first</p></div>
 </aside>
 <main class="main-area">
  <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Central de recursos</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
- <div class="content"><section class="page active" id="page-library">
+ <div class="content"><div id="appError" class="app-error" role="alert" aria-live="assertive" hidden></div><section class="page active" id="page-library">
   <div class="page-intro"><div><div class="eyebrow">CENTRAL DE RECURSOS</div><h2>100 recursos para uma casa mais eficiente.</h2><p>Uma biblioteca de ferramentas distribuídas por dez áreas. Pesquise por tarefa e abra o módulo correspondente.</p></div><div class="tag tag-green">100 recursos</div></div><input id="featureSearch" class="search-input feature-search" placeholder="Buscar uma funcionalidade..."><div id="featureLibrary" class="feature-grid"></div>
  </section></div>
  <footer class="app-footer">ECO & HEALTH <span>•</span> Planejamento doméstico baseado nos seus próprios registros.</footer>
 </main>
 </div>
 <datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="./js/boot.js?v=3.2.0" onerror="(function(){var b=document.getElementById('appError');if(b){b.hidden=false;b.textContent='Falha ao carregar os módulos JavaScript. Confira se a pasta js foi atualizada no GitHub.';}})()"></script>
 </body></html>
