@@ -89,4 +89,13 @@ class EcoHealthApp {
  reset(){if(!confirm('Isso apagará todos os dados armazenados neste navegador. Exporte um backup antes. Continuar?'))return;localStorage.removeItem(this.store.key);localStorage.removeItem(this.store.legacyKey);this.state=this.store.defaults();this.save();this.toast('Dados locais apagados.');}
 }
 
-const app=new EcoHealthApp();
+try {
+  window.ecoHealthApp = new EcoHealthApp();
+} catch (error) {
+  console.error('Falha ao iniciar o ECO & HEALTH:', error);
+  const message = document.getElementById('appLoadError');
+  if (message) {
+    message.hidden = false;
+    message.textContent = 'O ECO & HEALTH encontrou um erro ao iniciar. Abra o Console do navegador (F12) para consultar o detalhe. Atualize a página com Ctrl+Shift+R após substituir os arquivos.';
+  }
+}

@@ -81,5 +81,8 @@
 <dialog id="itemDialog" class="modal"><form method="dialog" id="lotForm"><div class="modal-head"><h3>Adicionar lote à despensa</h3><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div><div class="stack-form"><label>Produto<input id="lotName" required placeholder="Ex.: Feijão carioca"></label><div class="form-grid"><label>Categoria<select id="lotCategory"></select></label><label>Quantidade<input id="lotQuantity" required placeholder="Ex.: 2 kg"></label></div><div class="form-grid"><label>Validade<input id="lotExpiry" type="date"></label><label>Local<select id="lotLocation"><option>Despensa</option><option>Geladeira</option><option>Freezer</option><option>Armário</option></select></label></div><div class="form-grid"><label>Marca (opcional)<input id="lotBrand" placeholder="Marca"></label><label>Estoque mínimo (opcional)<input id="lotMinimum" type="number" min="0" step="any" placeholder="Avisar abaixo de"></label></div><button class="btn btn-primary" id="saveLot" type="button">Salvar lote</button></div></form></dialog>
 <dialog id="imageDialog" class="image-modal"><button class="close-modal" id="closeImage">×</button><img id="largeImage" alt="Comprovante ampliado"><div id="largeImageMeta"></div></dialog>
 <datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="./js/app.js" onerror="document.getElementById('appLoadError').hidden=false"></script>
+<div id="appLoadError" role="alert" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;padding:14px;border-radius:10px;font:14px system-ui">
+  O ECO &amp; HEALTH não conseguiu carregar os módulos JavaScript. Atualize a página com Ctrl+Shift+R. Se o problema continuar, confira se a pasta <code>js</code> foi enviada ao repositório.
+</div>
 </body></html>
