@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
+<meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
+<title>Planejamento | ECO & HEALTH</title>
+</head>
+<body data-page="planning">
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="index.html"><span class="brand-mark">E</span><span><b>ECO <i>&</i> HEALTH</b><small>Gestão doméstica inteligente</small></span></a>
+ <div class="side-label">ESPAÇO DE TRABALHO</div>
+ <nav id="mainNav" aria-label="Navegação principal"><a class="nav-item " data-page="overview" href="index.html"><span>◫</span> Visão geral</a>
+  <a class="nav-item active" data-page="planning" href="planejamento.html"><span>✦</span> Planejamento</a>
+  <a class="nav-item " data-page="pantry" href="despensa.html"><span>▦</span> Minha despensa</a>
+  <a class="nav-item " data-page="shopping" href="compras.html"><span>🛒</span> Lista de compras</a>
+  <a class="nav-item " data-page="prices" href="precos.html"><span>↗</span> Inteligência de preços</a>
+  <a class="nav-item " data-page="budget" href="orcamento.html"><span>◉</span> Orçamento</a>
+  <a class="nav-item " data-page="meals" href="alimentacao.html"><span>♧</span> Alimentação</a>
+  <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
+  <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
+  <a class="nav-item " data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
+</aside>
+<main class="main-area">
+ <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Planejamento</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
+ <div class="content"><section class="page active" id="page-planning">
+  <div class="page-intro"><div><div class="eyebrow">PLANEJAMENTO</div><h2>Planeje antes de comprar.</h2><p>Conecte consumo, estoque, refeições e orçamento para estimar o que realmente precisa.</p></div><button class="btn btn-primary" id="generateList">Gerar lista sugerida</button></div>
+  <div class="two-col"><article class="panel"><div class="panel-head"><h3>Consumo e reposição</h3><span class="tag">Ciclo de 7 dias</span></div><div class="form-grid"><label>Data da compra<input type="date" id="planDate"></label><label>Período de planejamento<select id="planDays"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30">30 dias</option></select></label></div><div id="consumptionEditor"></div></article><article class="panel"><div class="panel-head"><h3>Resultado do planejamento</h3><span class="tag tag-green">Baseado no seu estoque</span></div><div id="planningResult" class="empty-state">Informe consumo e estoque para calcular a reposição.</div></article></div>
+  <article class="panel"><div class="panel-head"><h3>Calendário de refeições</h3><button class="text-btn" data-go="meals">Abrir planejamento →</button></div><div id="weekPreview"></div></article>
+ </section></div>
+ <footer class="app-footer">ECO & HEALTH <span>•</span> Planejamento doméstico baseado nos seus próprios registros.</footer>
+</main>
+</div>
+<datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

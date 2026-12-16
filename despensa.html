@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
+<meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
+<title>Minha despensa | ECO & HEALTH</title>
+</head>
+<body data-page="pantry">
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="index.html"><span class="brand-mark">E</span><span><b>ECO <i>&</i> HEALTH</b><small>Gestão doméstica inteligente</small></span></a>
+ <div class="side-label">ESPAÇO DE TRABALHO</div>
+ <nav id="mainNav" aria-label="Navegação principal"><a class="nav-item " data-page="overview" href="index.html"><span>◫</span> Visão geral</a>
+  <a class="nav-item " data-page="planning" href="planejamento.html"><span>✦</span> Planejamento</a>
+  <a class="nav-item active" data-page="pantry" href="despensa.html"><span>▦</span> Minha despensa</a>
+  <a class="nav-item " data-page="shopping" href="compras.html"><span>🛒</span> Lista de compras</a>
+  <a class="nav-item " data-page="prices" href="precos.html"><span>↗</span> Inteligência de preços</a>
+  <a class="nav-item " data-page="budget" href="orcamento.html"><span>◉</span> Orçamento</a>
+  <a class="nav-item " data-page="meals" href="alimentacao.html"><span>♧</span> Alimentação</a>
+  <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
+  <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
+  <a class="nav-item " data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
+</aside>
+<main class="main-area">
+ <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Minha despensa</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
+ <div class="content"><section class="page active" id="page-pantry">
+  <div class="page-intro"><div><div class="eyebrow">ESTOQUE DOMÉSTICO</div><h2>Sua despensa, sob controle.</h2><p>Gerencie quantidades, lotes, validade, locais de armazenamento e consumo.</p></div><button class="btn btn-primary" id="openLotForm">＋ Adicionar item</button></div>
+  <div class="filter-row"><input id="pantrySearch" class="search-input" placeholder="Buscar produto..."><select id="pantryCategory"><option value="all">Todas as categorias</option></select><select id="pantryLocation"><option value="all">Todos os locais</option><option>Despensa</option><option>Geladeira</option><option>Freezer</option><option>Armário</option></select><select id="pantrySort"><option value="expiry">Validade mais próxima</option><option value="name">Nome</option><option value="quantity">Quantidade</option></select></div>
+  <div class="inventory-summary" id="pantrySummary"></div><div id="pantryList" class="product-grid"></div>
+ </section></div>
+ <footer class="app-footer">ECO & HEALTH <span>•</span> Planejamento doméstico baseado nos seus próprios registros.</footer>
+</main>
+</div>
+<dialog id="itemDialog" class="modal"><form method="dialog" id="lotForm"><div class="modal-head"><h3>Adicionar lote à despensa</h3><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div><div class="stack-form"><label>Produto<input id="lotName" required placeholder="Ex.: Feijão carioca"></label><div class="form-grid"><label>Categoria<select id="lotCategory"></select></label><label>Quantidade<input id="lotQuantity" required placeholder="Ex.: 2 kg"></label></div><div class="form-grid"><label>Validade<input id="lotExpiry" type="date"></label><label>Local<select id="lotLocation"><option>Despensa</option><option>Geladeira</option><option>Freezer</option><option>Armário</option></select></label></div><div class="form-grid"><label>Marca (opcional)<input id="lotBrand" placeholder="Marca"></label><label>Estoque mínimo (opcional)<input id="lotMinimum" type="number" min="0" step="any" placeholder="Avisar abaixo de"></label></div><button class="btn btn-primary" id="saveLot" type="button">Salvar lote</button></div></form></dialog><datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>

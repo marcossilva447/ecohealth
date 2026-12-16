@@ -4,85 +4,38 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d2b">
 <meta name="description" content="ECO & HEALTH: gestão inteligente de compras, despensa, preços, orçamento e alimentação.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/styles.css">
-<title>ECO & HEALTH | Gestão doméstica inteligente</title>
+<title>Visão geral | ECO & HEALTH</title>
 </head>
-<body>
+<body data-page="overview">
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
- <a class="brand" href="#overview"><span class="brand-mark">E</span><span><b>ECO <i>&</i> HEALTH</b><small>Gestão doméstica inteligente</small></span></a>
+ <a class="brand" href="index.html"><span class="brand-mark">E</span><span><b>ECO <i>&</i> HEALTH</b><small>Gestão doméstica inteligente</small></span></a>
  <div class="side-label">ESPAÇO DE TRABALHO</div>
- <nav id="mainNav" aria-label="Navegação principal">
-  <button class="nav-item active" data-page="overview"><span>◫</span> Visão geral</button>
-  <button class="nav-item" data-page="planning"><span>✦</span> Planejamento</button>
-  <button class="nav-item" data-page="pantry"><span>▦</span> Minha despensa</button>
-  <button class="nav-item" data-page="shopping"><span>🛒</span> Lista de compras</button>
-  <button class="nav-item" data-page="prices"><span>↗</span> Inteligência de preços</button>
-  <button class="nav-item" data-page="budget"><span>◉</span> Orçamento</button>
-  <button class="nav-item" data-page="meals"><span>♧</span> Alimentação</button>
-  <button class="nav-item" data-page="gallery"><span>▧</span> Galeria de comprovantes</button>
-  <button class="nav-item" data-page="reports"><span>▤</span> Relatórios</button>
-  <button class="nav-item" data-page="library"><span>⌘</span> Central de recursos <em>100</em></button>
- </nav>
- <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><button class="nav-item" data-page="settings"><span>⚙</span> Configurações</button><p>Versão 3.0 · Offline-first</p></div>
+ <nav id="mainNav" aria-label="Navegação principal"><a class="nav-item active" data-page="overview" href="index.html"><span>◫</span> Visão geral</a>
+  <a class="nav-item " data-page="planning" href="planejamento.html"><span>✦</span> Planejamento</a>
+  <a class="nav-item " data-page="pantry" href="despensa.html"><span>▦</span> Minha despensa</a>
+  <a class="nav-item " data-page="shopping" href="compras.html"><span>🛒</span> Lista de compras</a>
+  <a class="nav-item " data-page="prices" href="precos.html"><span>↗</span> Inteligência de preços</a>
+  <a class="nav-item " data-page="budget" href="orcamento.html"><span>◉</span> Orçamento</a>
+  <a class="nav-item " data-page="meals" href="alimentacao.html"><span>♧</span> Alimentação</a>
+  <a class="nav-item " data-page="gallery" href="galeria.html"><span>▧</span> Galeria de comprovantes</a>
+  <a class="nav-item " data-page="reports" href="relatorios.html"><span>▤</span> Relatórios</a>
+  <a class="nav-item " data-page="library" href="recursos.html"><span>⌘</span> Central de recursos <em>100</em></a></nav>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Dados locais neste dispositivo</div><a class="nav-item " data-page="settings" href="configuracoes.html"><span>⚙</span> Configurações</a><p>Versão 3.1 · Offline-first</p></div>
 </aside>
 <main class="main-area">
  <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div><div class="eyebrow" id="todayLabel">SEU CENTRO DE CONTROLE</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-actions"><div class="budget-chip" id="budgetChip">Orçamento não definido</div><button class="icon-btn" id="quickBackup" title="Exportar backup">⇩</button></div></header>
- <div class="content">
- <section class="page active" id="page-overview">
+ <div class="content"><section class="page active" id="page-overview">
   <div class="welcome-row"><div><div class="eyebrow">SEU RESUMO DOMÉSTICO</div><h2>Decisões melhores começam <span>em casa.</span></h2><p>Veja o que precisa de atenção e planeje a próxima compra com dados reais.</p></div><button class="btn btn-primary" data-go="shopping">＋ Nova lista</button></div>
   <div class="metric-grid" id="overviewMetrics"></div>
   <div class="dashboard-grid"><article class="panel span-7"><div class="panel-head"><div><div class="eyebrow">AÇÃO RECOMENDADA</div><h3>O que merece sua atenção</h3></div><span class="live-dot">ATUALIZADO</span></div><div id="smartInsights" class="insight-list"></div></article>
   <article class="panel span-5"><div class="panel-head"><div><div class="eyebrow">CONTROLE FINANCEIRO</div><h3>Orçamento do mês</h3></div><button class="text-btn" data-go="budget">Detalhes →</button></div><div id="budgetOverview"></div></article>
   <article class="panel span-7"><div class="panel-head"><div><div class="eyebrow">REPOSIÇÃO</div><h3>Itens que podem faltar</h3></div><button class="text-btn" data-go="pantry">Ver despensa →</button></div><div id="replenishmentPreview"></div></article>
   <article class="panel span-5"><div class="panel-head"><div><div class="eyebrow">PRÓXIMOS VENCIMENTOS</div><h3>Use antes de perder</h3></div><button class="text-btn" data-go="pantry">Ver lotes →</button></div><div id="expiryPreview"></div></article></div>
- </section>
- <section class="page" id="page-planning">
-  <div class="page-intro"><div><div class="eyebrow">PLANEJAMENTO</div><h2>Planeje antes de comprar.</h2><p>Conecte consumo, estoque, refeições e orçamento para estimar o que realmente precisa.</p></div><button class="btn btn-primary" id="generateList">Gerar lista sugerida</button></div>
-  <div class="two-col"><article class="panel"><div class="panel-head"><h3>Consumo e reposição</h3><span class="tag">Ciclo de 7 dias</span></div><div class="form-grid"><label>Data da compra<input type="date" id="planDate"></label><label>Período de planejamento<select id="planDays"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30">30 dias</option></select></label></div><div id="consumptionEditor"></div></article><article class="panel"><div class="panel-head"><h3>Resultado do planejamento</h3><span class="tag tag-green">Baseado no seu estoque</span></div><div id="planningResult" class="empty-state">Informe consumo e estoque para calcular a reposição.</div></article></div>
-  <article class="panel"><div class="panel-head"><h3>Calendário de refeições</h3><button class="text-btn" data-go="meals">Abrir planejamento →</button></div><div id="weekPreview"></div></article>
- </section>
- <section class="page" id="page-pantry">
-  <div class="page-intro"><div><div class="eyebrow">ESTOQUE DOMÉSTICO</div><h2>Sua despensa, sob controle.</h2><p>Gerencie quantidades, lotes, validade, locais de armazenamento e consumo.</p></div><button class="btn btn-primary" id="openLotForm">＋ Adicionar item</button></div>
-  <div class="filter-row"><input id="pantrySearch" class="search-input" placeholder="Buscar produto..."><select id="pantryCategory"><option value="all">Todas as categorias</option></select><select id="pantryLocation"><option value="all">Todos os locais</option><option>Despensa</option><option>Geladeira</option><option>Freezer</option><option>Armário</option></select><select id="pantrySort"><option value="expiry">Validade mais próxima</option><option value="name">Nome</option><option value="quantity">Quantidade</option></select></div>
-  <div class="inventory-summary" id="pantrySummary"></div><div id="pantryList" class="product-grid"></div>
- </section>
- <section class="page" id="page-shopping">
-  <div class="page-intro"><div><div class="eyebrow">COMPRAS CONSCIENTES</div><h2>Uma lista que pensa com você.</h2><p>Separe por categoria, defina quantidades, compare mercados e acompanhe o total estimado.</p></div><button class="btn btn-primary" id="addShoppingItem">＋ Adicionar produto</button></div>
-  <div class="two-col"><article class="panel"><div class="panel-head"><h3>Lista ativa</h3><div class="inline-actions"><button class="text-btn" id="clearChecked">Limpar concluídos</button><button class="text-btn" id="printList">Imprimir</button><button class="text-btn" id="confirmShopping">Confirmar compra</button></div></div><div id="shoppingList"></div><div class="shopping-total" id="shoppingTotal"></div></article><article class="panel"><div class="panel-head"><h3>Adicionar à lista</h3><span class="tag">Rápido</span></div><form id="shoppingForm" class="stack-form"><label>Produto<input id="shopName" required placeholder="Ex.: Arroz integral"></label><div class="form-grid"><label>Categoria<select id="shopCategory"></select></label><label>Quantidade<input id="shopQty" placeholder="Ex.: 1 kg"></label></div><div class="form-grid"><label>Preço estimado (R$)<input id="shopPrice" type="number" min="0" step="0.01"></label><label>Prioridade<select id="shopPriority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></label></div><button class="btn btn-primary">Adicionar item</button></form><div class="tip-box">Dica: confira a despensa antes de incluir novos itens. A lista gerada pelo planejamento já desconta o estoque disponível.</div></article></div>
- </section>
- <section class="page" id="page-prices">
-  <div class="page-intro"><div><div class="eyebrow">INTELIGÊNCIA DE PREÇOS</div><h2>O menor preço nem sempre é o melhor negócio.</h2><p>Compare custo por unidade, histórico, variação e cobertura da cesta.</p></div><button class="btn btn-primary" id="openPriceForm">＋ Registrar preço</button></div>
-  <div class="metric-grid compact" id="priceMetrics"></div><div class="two-col"><article class="panel"><div class="panel-head"><h3>Registrar observação de preço</h3></div><form id="priceForm" class="stack-form"><label>Produto<input id="priceProduct" list="productOptions" required placeholder="Digite o produto"><datalist id="productOptions"></datalist></label><div class="form-grid"><label>Mercado<input id="priceStore" list="storeOptions" required placeholder="Mercado"><datalist id="storeOptions"></datalist></label><label>Preço (R$)<input id="priceAmount" type="number" min="0.01" step="0.01" required></label></div><div class="form-grid"><label>Quantidade da embalagem<input id="pricePackQty" type="number" min="0.001" step="any" placeholder="Ex.: 5"></label><label>Unidade<select id="priceUnit"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="un">unidade</option></select></label></div><div class="form-grid"><label>Data<input id="priceDate" type="date" required></label><label>Foto do preço<input id="pricePhoto" type="file" accept="image/*" capture="environment"></label></div><img id="pricePreview" class="photo-preview" hidden alt="Prévia do comprovante"><button class="btn btn-primary">Salvar observação</button></form></article><article class="panel"><div class="panel-head"><h3>Comparação justa</h3></div><div id="priceComparison"></div></article></div><article class="panel"><div class="panel-head"><h3>Histórico recente</h3><input id="priceSearch" class="search-input small-search" placeholder="Filtrar produto ou mercado"></div><div class="table-wrap" id="priceHistory"></div></article>
- </section>
- <section class="page" id="page-budget">
-  <div class="page-intro"><div><div class="eyebrow">FINANÇAS DOMÉSTICAS</div><h2>Dinheiro com destino definido.</h2><p>Separe gastos reais de pesquisas de preço. Acompanhe limites, categorias e evolução.</p></div><button class="btn btn-primary" id="addExpense">＋ Registrar despesa</button></div>
-  <div class="two-col"><article class="panel"><div class="panel-head"><h3>Limites de orçamento</h3></div><form id="budgetForm" class="stack-form"><div class="form-grid"><label>Orçamento mensal (R$)<input type="number" id="monthlyLimit" min="0" step="0.01" required></label><label>Alerta a partir de (%)<input type="number" id="budgetThreshold" min="1" max="100" value="80"></label></div><button class="btn btn-primary">Salvar orçamento</button></form><div id="budgetDetails"></div></article><article class="panel"><div class="panel-head"><h3>Registrar despesa</h3></div><form id="expenseForm" class="stack-form"><div class="form-grid"><label>Descrição<input id="expenseName" required placeholder="Ex.: Compra semanal"></label><label>Valor (R$)<input id="expenseAmount" type="number" min="0.01" step="0.01" required></label></div><div class="form-grid"><label>Categoria<select id="expenseCategory"><option>Alimentação</option><option>Higiene</option><option>Limpeza</option><option>Transporte</option><option>Saúde</option><option>Outros</option></select></label><label>Data<input type="date" id="expenseDate" required></label></div><button class="btn btn-primary">Salvar despesa</button></form></article></div><article class="panel"><div class="panel-head"><h3>Despesas deste mês</h3><span class="tag" id="monthLabel"></span></div><div id="expenseList"></div></article>
- </section>
- <section class="page" id="page-meals">
-  <div class="page-intro"><div><div class="eyebrow">PLANEJAMENTO ALIMENTAR</div><h2>Coma melhor usando o que já tem.</h2><p>Planeje refeições, aproveite ingredientes e acompanhe preparos e sobras.</p></div><button class="btn btn-primary" id="addMeal">＋ Planejar refeição</button></div>
-  <div class="two-col"><article class="panel"><div class="panel-head"><h3>Adicionar refeição</h3></div><form id="mealForm" class="stack-form"><label>Nome da refeição<input id="mealName" required placeholder="Ex.: Frango com legumes"></label><div class="form-grid"><label>Dia<input type="date" id="mealDate" required></label><label>Momento<select id="mealType"><option>Almoço</option><option>Jantar</option><option>Café da manhã</option><option>Lanche</option></select></label></div><label>Ingredientes (separe por vírgula)<input id="mealIngredients" placeholder="Frango, cenoura, arroz"></label><label>Observações<textarea id="mealNotes" rows="2" placeholder="Preparo, porções, adaptações..."></textarea></label><button class="btn btn-primary">Salvar refeição</button></form></article><article class="panel"><div class="panel-head"><h3>Refeições planejadas</h3><span class="tag">Agenda</span></div><div id="mealList"></div></article></div><article class="panel"><div class="panel-head"><h3>Ideias para aproveitar a despensa</h3></div><div id="pantryMealIdeas"></div></article>
- </section>
- <section class="page" id="page-gallery">
-  <div class="page-intro"><div><div class="eyebrow">DOCUMENTAÇÃO DE PREÇOS</div><h2>Seus comprovantes organizados.</h2><p>Fotos agrupadas por produto, com mercado, data e preço. Consulte e amplie quando precisar.</p></div><div class="tag tag-green" id="galleryCount">0 imagens</div></div><div class="filter-row"><input id="gallerySearch" class="search-input" placeholder="Buscar produto ou mercado"><select id="gallerySort"><option value="new">Mais recentes</option><option value="old">Mais antigas</option><option value="price">Menor preço</option></select></div><div id="galleryGroups" class="gallery-groups"></div>
- </section>
- <section class="page" id="page-reports">
-  <div class="page-intro"><div><div class="eyebrow">ANÁLISE E TRANSPARÊNCIA</div><h2>Entenda seus hábitos de consumo.</h2><p>Transforme registros em indicadores úteis, sem estimativas apresentadas como fatos.</p></div><button class="btn btn-primary" id="exportCsv">Exportar CSV</button></div><div class="metric-grid" id="reportMetrics"></div><div class="two-col"><article class="panel"><div class="panel-head"><h3>Desperdício registrado</h3><button class="text-btn" id="addWaste">Registrar perda</button></div><div id="wasteReport"></div></article><article class="panel"><div class="panel-head"><h3>Desempenho de preços</h3></div><div id="savingsReport"></div></article></div><article class="panel"><div class="panel-head"><h3>Histórico de compras e despesas</h3></div><div id="purchaseReport"></div></article>
- </section>
- <section class="page" id="page-library">
-  <div class="page-intro"><div><div class="eyebrow">CENTRAL DE RECURSOS</div><h2>100 recursos para uma casa mais eficiente.</h2><p>Uma biblioteca de ferramentas distribuídas por dez áreas. Pesquise por tarefa e abra o módulo correspondente.</p></div><div class="tag tag-green">100 recursos</div></div><input id="featureSearch" class="search-input feature-search" placeholder="Buscar uma funcionalidade..."><div id="featureLibrary" class="feature-grid"></div>
- </section>
- <section class="page" id="page-settings">
-  <div class="page-intro"><div><div class="eyebrow">PREFERÊNCIAS E DADOS</div><h2>Você controla seus dados.</h2><p>O aplicativo funciona localmente. Faça backups regulares para não perder seus registros.</p></div></div><div class="two-col"><article class="panel"><div class="panel-head"><h3>Backup e restauração</h3></div><p class="muted">Exporte todos os dados em JSON, incluindo fotos, estoque, listas, preços e despesas. A importação substitui os dados atuais.</p><div class="button-row"><button class="btn btn-primary" id="exportBackup">Exportar backup completo</button><button class="btn btn-secondary" id="importBackup">Importar backup</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><div id="backupFeedback" class="feedback"></div></article><article class="panel"><div class="panel-head"><h3>Preferências gerais</h3></div><form id="settingsForm" class="stack-form"><label>Nome do domicílio<input id="householdName" placeholder="Minha casa"></label><label>Moeda<select id="currency"><option value="BRL">Real brasileiro (R$)</option></select></label><label class="check-line"><input type="checkbox" id="confirmDelete" checked> Confirmar antes de excluir registros</label><button class="btn btn-primary">Salvar preferências</button></form></article></div><article class="panel"><div class="panel-head"><h3>Integridade e armazenamento</h3></div><div id="dataHealth"></div><button class="btn btn-danger" id="resetData">Apagar todos os dados deste dispositivo</button></article>
- </section>
- </div>
+ </section></div>
  <footer class="app-footer">ECO & HEALTH <span>•</span> Planejamento doméstico baseado nos seus próprios registros.</footer>
 </main>
 </div>
-<dialog id="itemDialog" class="modal"><form method="dialog" id="lotForm"><div class="modal-head"><h3>Adicionar lote à despensa</h3><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div><div class="stack-form"><label>Produto<input id="lotName" required placeholder="Ex.: Feijão carioca"></label><div class="form-grid"><label>Categoria<select id="lotCategory"></select></label><label>Quantidade<input id="lotQuantity" required placeholder="Ex.: 2 kg"></label></div><div class="form-grid"><label>Validade<input id="lotExpiry" type="date"></label><label>Local<select id="lotLocation"><option>Despensa</option><option>Geladeira</option><option>Freezer</option><option>Armário</option></select></label></div><div class="form-grid"><label>Marca (opcional)<input id="lotBrand" placeholder="Marca"></label><label>Estoque mínimo (opcional)<input id="lotMinimum" type="number" min="0" step="any" placeholder="Avisar abaixo de"></label></div><button class="btn btn-primary" id="saveLot" type="button">Salvar lote</button></div></form></dialog>
-<dialog id="imageDialog" class="image-modal"><button class="close-modal" id="closeImage">×</button><img id="largeImage" alt="Comprovante ampliado"><div id="largeImageMeta"></div></dialog>
 <datalist id="allProducts"></datalist><div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="module" src="./js/app.js" onerror="document.getElementById('appLoadError').hidden=false"></script>
-<div id="appLoadError" role="alert" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;padding:14px;border-radius:10px;font:14px system-ui">
-  O ECO &amp; HEALTH não conseguiu carregar os módulos JavaScript. Atualize a página com Ctrl+Shift+R. Se o problema continuar, confira se a pasta <code>js</code> foi enviada ao repositório.
-</div>
+<script type="module" src="js/app.js"></script>
 </body></html>

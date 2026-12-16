@@ -17,31 +17,105 @@ const FEATURES=[
 ];
 
 class EcoHealthApp {
- constructor(){this.store=new LocalStore();this.state=this.store.load();this.budget=new BudgetService(this.state);this.pantry=new PantryService(this.state);this.prices=new PriceService(this.state);this.pricePhoto='';this.bind();this.populate();this.renderAll();this.registerPWA();}
+ constructor(){this.page=document.body.dataset.page||'overview';this.store=new LocalStore();this.state=this.store.load();this.budget=new BudgetService(this.state);this.pantry=new PantryService(this.state);this.prices=new PriceService(this.state);this.pricePhoto='';this.bind();this.populate();this.renderAll();this.registerPWA();}
  $(id){return document.getElementById(id)}
  save(){try{this.store.save(this.state);}catch(error){this.toast(error.message||'Não foi possível salvar os dados.');return false;}this.budget=new BudgetService(this.state);this.pantry=new PantryService(this.state);this.prices=new PriceService(this.state);this.renderAll();return true;}
  toast(msg){const el=this.$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
  confirm(message){return this.state.settings.confirmDelete===false||window.confirm(message)}
- go(page){if(!PAGES[page])return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));document.querySelectorAll('.nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));this.$('pageTitle').textContent=PAGES[page];this.$('sidebar').classList.remove('open');this.renderPage(page);}
- bind(){
-  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>this.go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>this.go(b.dataset.go)));
-  this.$('mobileMenu').addEventListener('click',()=>this.$('sidebar').classList.toggle('open'));
-  this.$('quickBackup').addEventListener('click',()=>this.store.export(this.state));this.$('exportBackup').addEventListener('click',()=>this.store.export(this.state));this.$('importBackup').addEventListener('click',()=>this.$('backupFile').click());
-  this.$('backupFile').addEventListener('change',e=>this.importBackup(e));
-  this.$('generateList').addEventListener('click',()=>this.generateShopping());this.$('planDays').addEventListener('change',()=>this.renderPlanning());
-  this.$('openLotForm').addEventListener('click',()=>this.$('itemDialog').showModal());this.$('saveLot').addEventListener('click',()=>this.addLot());this.$('pantrySearch').addEventListener('input',()=>this.renderPantry());['pantryCategory','pantryLocation','pantrySort'].forEach(id=>this.$(id).addEventListener('change',()=>this.renderPantry()));
-  this.$('shoppingForm').addEventListener('submit',e=>{e.preventDefault();this.addShoppingItem();});this.$('addShoppingItem').addEventListener('click',()=>this.$('shopName').focus());this.$('clearChecked').addEventListener('click',()=>{this.state.shopping=this.state.shopping.filter(x=>!x.done);this.save();});this.$('printList').addEventListener('click',()=>window.print());this.$('confirmShopping').addEventListener('click',()=>this.confirmShoppingPurchase());
-  this.$('openPriceForm').addEventListener('click',()=>this.$('priceProduct').focus());this.$('priceForm').addEventListener('submit',e=>{e.preventDefault();this.addPrice();});this.$('pricePhoto').addEventListener('change',e=>this.previewPricePhoto(e));this.$('priceSearch').addEventListener('input',()=>this.renderPriceHistory());
-  this.$('budgetForm').addEventListener('submit',e=>{e.preventDefault();this.state.settings.monthlyLimit=Number(this.$('monthlyLimit').value)||0;this.state.settings.threshold=Number(this.$('budgetThreshold').value)||80;this.save();this.toast('Orçamento atualizado.');});this.$('expenseForm').addEventListener('submit',e=>{e.preventDefault();this.addExpense();});this.$('addExpense').addEventListener('click',()=>this.$('expenseName').focus());
-  this.$('mealForm').addEventListener('submit',e=>{e.preventDefault();this.addMeal();});this.$('addMeal').addEventListener('click',()=>this.$('mealName').focus());
-  this.$('gallerySearch').addEventListener('input',()=>this.renderGallery());this.$('gallerySort').addEventListener('change',()=>this.renderGallery());this.$('closeImage').addEventListener('click',()=>this.$('imageDialog').close());
-  this.$('exportCsv').addEventListener('click',()=>this.exportCSV());this.$('addWaste').addEventListener('click',()=>this.registerWaste());this.$('featureSearch').addEventListener('input',()=>this.renderLibrary());
-  this.$('settingsForm').addEventListener('submit',e=>{e.preventDefault();this.state.settings.householdName=this.$('householdName').value.trim()||'Minha casa';this.state.settings.currency=this.$('currency').value;this.state.settings.confirmDelete=this.$('confirmDelete').checked;this.save();this.toast('Preferências salvas.');});this.$('resetData').addEventListener('click',()=>this.reset());
- }
- populate(){const opts=CATEGORIES.map(c=>`<option>${escapeHTML(c)}</option>`).join('');this.$('shopCategory').innerHTML=opts;this.$('lotCategory').innerHTML=opts;this.$('pantryCategory').innerHTML='<option value="all">Todas as categorias</option>'+opts;this.$('allProducts').innerHTML=this.state.products.map(p=>`<option value="${escapeHTML(p.name)}">`).join('');this.$('priceDate').value=today();this.$('planDate').value=today();this.$('expenseDate').value=today();this.$('mealDate').value=today();this.$('householdName').value=this.state.settings.householdName||'Minha casa';this.$('currency').value=this.state.settings.currency||'BRL';this.$('confirmDelete').checked=this.state.settings.confirmDelete!==false;}
- renderAll(){this.$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();this.populateDynamic();this.renderOverview();this.renderPlanning();this.renderPantry();this.renderShopping();this.renderPrice();this.renderBudget();this.renderMeals();this.renderGallery();this.renderReports();this.renderLibrary();this.renderSettings();this.updateBudgetChip();}
- populateDynamic(){const names=[...new Set([...this.state.products.map(p=>p.name),...this.state.pantry.map(p=>p.name),...this.state.priceRecords.map(p=>p.product)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));this.$('allProducts').innerHTML=names.map(n=>`<option value="${escapeHTML(n)}">`).join('');this.$('productOptions').innerHTML=names.map(n=>`<option value="${escapeHTML(n)}">`).join('');this.$('storeOptions').innerHTML=[...new Set([...this.state.markets.map(x=>x.name),...this.state.priceRecords.map(x=>x.store)])].map(n=>`<option value="${escapeHTML(n)}">`).join('');}
- renderPage(page){const fn={overview:()=>this.renderOverview(),planning:()=>this.renderPlanning(),pantry:()=>this.renderPantry(),shopping:()=>this.renderShopping(),prices:()=>this.renderPrice(),budget:()=>this.renderBudget(),meals:()=>this.renderMeals(),gallery:()=>this.renderGallery(),reports:()=>this.renderReports(),library:()=>this.renderLibrary(),settings:()=>this.renderSettings()};fn[page]?.();}
+  go(page){
+    const targets={overview:'index.html',planning:'planejamento.html',pantry:'despensa.html',shopping:'compras.html',prices:'precos.html',budget:'orcamento.html',meals:'alimentacao.html',gallery:'galeria.html',reports:'relatorios.html',library:'recursos.html',settings:'configuracoes.html'};
+    if(targets[page]) window.location.href=targets[page];
+  }
+  bind(){
+    const on=(id,event,fn)=>{const el=this.$(id);if(el)el.addEventListener(event,fn);};
+    on('mobileMenu','click',()=>this.$('sidebar')?.classList.toggle('open'));
+    on('quickBackup','click',()=>this.store.export(this.state));
+    // Navegação nativa por links entre onze documentos HTML independentes.
+    document.addEventListener('click',e=>{
+      const el=e.target.closest('[data-go]');
+      if(el){const target=el.dataset.go;if(target){e.preventDefault();this.go(target);}}
+    });
+    if(this.page==='planning'){
+      on('generateList','click',()=>this.generateShopping());
+      on('planDays','change',()=>this.renderPlanning());
+    }
+    if(this.page==='pantry'){
+      on('openLotForm','click',()=>this.$('itemDialog').showModal());
+      on('saveLot','click',()=>this.addLot());
+      on('pantrySearch','input',()=>this.renderPantry());
+      ['pantryCategory','pantryLocation','pantrySort'].forEach(id=>on(id,'change',()=>this.renderPantry()));
+    }
+    if(this.page==='shopping'){
+      on('shoppingForm','submit',e=>{e.preventDefault();this.addShoppingItem();});
+      on('addShoppingItem','click',()=>this.$('shopName').focus());
+      on('clearChecked','click',()=>{this.state.shopping=this.state.shopping.filter(x=>!x.done);this.save();});
+      on('printList','click',()=>window.print());
+      on('confirmShopping','click',()=>this.confirmShoppingPurchase());
+    }
+    if(this.page==='prices'){
+      on('openPriceForm','click',()=>this.$('priceProduct').focus());
+      on('priceForm','submit',e=>{e.preventDefault();this.addPrice();});
+      on('pricePhoto','change',e=>this.previewPricePhoto(e));
+      on('priceSearch','input',()=>this.renderPriceHistory());
+    }
+    if(this.page==='budget'){
+      on('budgetForm','submit',e=>{e.preventDefault();this.state.settings.monthlyLimit=Number(this.$('monthlyLimit').value)||0;this.state.settings.threshold=Number(this.$('budgetThreshold').value)||80;this.save();this.toast('Orçamento atualizado.');});
+      on('expenseForm','submit',e=>{e.preventDefault();this.addExpense();});
+      on('addExpense','click',()=>this.$('expenseName').focus());
+    }
+    if(this.page==='meals'){
+      on('mealForm','submit',e=>{e.preventDefault();this.addMeal();});
+      on('addMeal','click',()=>this.$('mealName').focus());
+    }
+    if(this.page==='gallery'){
+      on('gallerySearch','input',()=>this.renderGallery());
+      on('gallerySort','change',()=>this.renderGallery());
+      on('closeImage','click',()=>this.$('imageDialog').close());
+    }
+    if(this.page==='reports'){
+      on('exportCsv','click',()=>this.exportCSV());
+      on('addWaste','click',()=>this.registerWaste());
+    }
+    if(this.page==='library') on('featureSearch','input',()=>this.renderLibrary());
+    if(this.page==='settings'){
+      on('exportBackup','click',()=>this.store.export(this.state));
+      on('importBackup','click',()=>this.$('backupFile').click());
+      on('backupFile','change',e=>this.importBackup(e));
+      on('settingsForm','submit',e=>{e.preventDefault();this.state.settings.householdName=this.$('householdName').value.trim()||'Minha casa';this.state.settings.currency=this.$('currency').value;this.state.settings.confirmDelete=this.$('confirmDelete').checked;this.save();this.toast('Preferências salvas.');});
+      on('resetData','click',()=>this.reset());
+    }
+  }
+  populate(){
+    const opts=CATEGORIES.map(c=>`<option>${escapeHTML(c)}</option>`).join('');
+    if(this.$('shopCategory'))this.$('shopCategory').innerHTML=opts;
+    if(this.$('lotCategory'))this.$('lotCategory').innerHTML=opts;
+    if(this.$('pantryCategory'))this.$('pantryCategory').innerHTML='<option value="all">Todas as categorias</option>'+opts;
+    if(this.$('priceDate'))this.$('priceDate').value=today();
+    if(this.$('planDate'))this.$('planDate').value=today();
+    if(this.$('expenseDate'))this.$('expenseDate').value=today();
+    if(this.$('mealDate'))this.$('mealDate').value=today();
+    if(this.$('householdName'))this.$('householdName').value=this.state.settings.householdName||'Minha casa';
+    if(this.$('currency'))this.$('currency').value=this.state.settings.currency||'BRL';
+    if(this.$('confirmDelete'))this.$('confirmDelete').checked=this.state.settings.confirmDelete!==false;
+    this.populateDynamic();
+  }
+  renderAll(){
+    const label=this.$('todayLabel');
+    if(label)label.textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+    this.populateDynamic();
+    this.renderPage(this.page);
+    this.updateBudgetChip();
+  }
+  populateDynamic(){
+    const names=[...new Set([...this.state.products.map(p=>p.name),...this.state.pantry.map(p=>p.name),...this.state.priceRecords.map(p=>p.product)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    if(this.$('allProducts'))this.$('allProducts').innerHTML=names.map(n=>`<option value="${escapeHTML(n)}">`).join('');
+    if(this.$('productOptions'))this.$('productOptions').innerHTML=names.map(n=>`<option value="${escapeHTML(n)}">`).join('');
+    if(this.$('storeOptions'))this.$('storeOptions').innerHTML=[...new Set([...this.state.markets.map(x=>x.name),...this.state.priceRecords.map(x=>x.store)])].map(n=>`<option value="${escapeHTML(n)}">`).join('');
+  }
+  renderPage(page){
+    const fn={overview:()=>this.renderOverview(),planning:()=>this.renderPlanning(),pantry:()=>this.renderPantry(),shopping:()=>this.renderShopping(),prices:()=>this.renderPrice(),budget:()=>this.renderBudget(),meals:()=>this.renderMeals(),gallery:()=>this.renderGallery(),reports:()=>this.renderReports(),library:()=>this.renderLibrary(),settings:()=>this.renderSettings()};
+    fn[page]?.();
+  }
  registerPWA(){if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
  renderOverview(){
   const b=this.budget.status(),products=new Set([...this.state.pantry.map(x=>x.name),...this.state.priceRecords.map(x=>x.product)]);
